@@ -6,4 +6,4 @@ if [ "$?" -ne 0 ]; then
 	echo Failed to kill waybar process.
 fi
 
-waybar &
+waybar -l debug &

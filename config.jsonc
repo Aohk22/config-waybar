@@ -1,76 +1,119 @@
+// This configuration uses Nerd Font icons.
+// Find Nerd Font icons at: www.nerdfonts.com/cheat-sheet.
+
 {
-    "height": 30,
-    "spacing": 4,
-    "modules-left": [
-		"hyprland/workspaces"
-    ],
-    "modules-center": [
-        "hyprland/window"
-    ],
-    "modules-right": [
+	"expand-center": true,
+	"position": "bottom",
+	"spacing": 16,
+	"exclusive": true,
+
+    "modules-left"	: ["hyprland/workspaces"],
+    "modules-center": ["hyprland/window"],
+    "modules-right"	: [
+        "tray",
         "pulseaudio",
         "network",
         "power-profiles-daemon",
-        "cpu",
         "memory",
+        "cpu",
         "temperature",
-        "clock",
-        "tray"
+        "clock"
     ],
+
     "tray": {
+		"icon-size": 24,
         "spacing": 10
     },
+
     "clock": {
-        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
-        "format-alt": "{:%Y-%m-%d}"
-    },
+		"format": "{:%H:%M}",
+		"tooltip-format": "<tt><small>{calendar}</small></tt>",
+		"calendar": {
+			"mode"             : "year",
+			"mode-mon-col"     : 3,
+			"weeks-pos"        : "right",
+			"first-day-of-week": 1,
+			"on-scroll"        : 1,
+			"on-click-right"   : "mode",
+			"format": {
+				"months":     "<span color='#ffead3'><b>{}</b></span>",
+				"days":       "<span color='#ecc6d9'><b>{}</b></span>",
+				"weeks":      "<span color='#99ffdd'><b>W{}</b></span>",
+				"weekdays":   "<span color='#ffcc66'><b>{}</b></span>",
+				"today":      "<span color='#ff6699'><b><u>{}</u></b></span>"
+			}
+		},
+		"actions": {
+			"on-click-right": "mode",
+			"on-click-forward": "tz_up",
+			"on-click-backward": "tz_down",
+			"on-scroll-up": "shift_up",
+			"on-scroll-down": "shift_down"
+		}
+	},
+
     "cpu": {
-        "format": "{usage}% ",
-        "tooltip": false
+        "format": "&#xf4bc; {usage}%"
     },
+
     "memory": {
-        "format": "{}% "
+        "format": "&#xf1998; {percentage}%"
     },
+
     "temperature": {
+		"thermal-zone": 1,
         "critical-threshold": 80,
-        "format": "{temperatureC}°C {icon}",
-        "format-icons": ["󰉬", "", "󰉪"]
+        "format": "{icon} {temperatureC}&#xe33e;C",
+        "format-icons": [
+			"&#xf2cb;",
+			"&#xf2ca;", 
+			"&#xf2c9;",
+			"&#xf2c8;",
+			"&#xf2c7;",
+			"&#xef2a;"
+		]
     },
+
     "power-profiles-daemon": {
       "format": "{icon}",
-      "tooltip-format": "Power profile: {profile}\nCPU driver: {cpu_driver}\nPlatform driver: {platform_driver}",
       "tooltip": true,
       "format-icons": {
-        "default": "",
-        "performance": "",
-        "balanced": "",
-        "power-saver": ""
-      }
+        "default"		: "&#xf140b;",
+        "performance"	: "&#xf140b;",
+        "balanced"		: "&#xf05d1;",
+        "power-saver"	: "&#xf032a;"
+      },
+      "tooltip-format": "Power profile: {profile}\nCPU driver: {cpu_driver}\nPlatform driver: {platform_driver}"
     },
+
     "network": {
-        "format-wifi": "{essid} ({signalStrength}%) ",
-        "format-ethernet": "{ipaddr}/{cidr} 󰊗",
-        "tooltip-format": "{ifname} via {gwaddr} 󰊗",
-        "format-linked": "{ifname} (No IP) 󰊗",
-        "format-disconnected": "Disconnected ⚠",
-        "format-alt": "{ifname}: {ipaddr}/{cidr}"
+        "format-ethernet"		: "&#xf0200;",
+        "format-wifi"			: "&#xf05a9;",
+        "format-linked"			: "&#xf16be;",
+        "format-disconnected"	: "&#xf05aa;",
+
+        "format-alt": "&#xf0200;",
+        "tooltip-format": "{ifname} via {gwaddr}",
+
+		"on-click": "kitty --title nmtui -e nmtui"
     },
+	
     "pulseaudio": {
-        "format": "{volume}% {icon} {format_source}",
-        "format-bluetooth": "{volume}% {icon} {format_source}",
-        "format-bluetooth-muted": "󰅶 {icon} {format_source}",
-        "format-muted": "󰅶 {format_source}",
-        "format-source": "{volume}% ",
-        "format-source-muted": "",
-        "format-icons": {
-            "headphone": "",
-            "hands-free": "󰂑",
-            "headset": "󰂑",
-            "phone": "",
-            "portable": "",
-            "car": "",
-            "default": ["", "", ""]
-        },
+        "format"		: "{icon} {volume}% {format_source}",
+        "format-muted"	: "{icon} {volume}% {format_source}",
+
+        "format-source"			: "&#xf036c; {volume}%",
+        "format-source-muted"	: "&#xf036d; {volume}%",
+
+        "format-bluetooth"			: "&#xf09a2; {volume}% {format_source}",
+        "format-bluetooth-muted"	: "&#xf04c4; {volume}% {format_source}",
+
+		"tooltip-format": "&#xf04c3;: {desc}\n&#xf036c;: {source_desc}",
+
+		"format-icons": {
+			"default": ["&#xf026;", "&#xf027;", "&#xefcf;", "&#xf028"]
+		},
+
         "on-click": "pavucontrol"
     }
 }
